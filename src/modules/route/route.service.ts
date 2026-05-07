@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
-import { getMapboxConfig, Coordinate } from 'src/commons';
+import { getMapboxConfig, Coordinate, MAPBOX_API } from 'src/commons';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable()
@@ -24,7 +24,7 @@ export class RouteService {
       `${destination.longitude},${destination.latitude}`,
     ].join(';');
 
-    const url = `${baseUrl}/directions/v5/mapbox/${profile}/${coordinates}`;
+    const url = `${baseUrl}${MAPBOX_API.DIRECTIONS_PATH}/${profile}/${coordinates}`;
 
     const response = await firstValueFrom(
       this.httpService.get(url, {
